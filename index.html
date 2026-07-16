@@ -1,0 +1,2206 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Землянка × Urban Winery: вымороженное вино</title>
+    <meta
+      name="description"
+      content="Благотворительный аукцион одной бутылки вина Землянки в тайге и Urban Winery. Вся сумма победителя будет передана Приюту Академгородка."
+    />
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="%234a0c1b"/><circle cx="32" cy="32" r="18" fill="%23dfff3d"/></svg>' />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=Oranienbaum&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --black: #050505;
+        --ink: #12110f;
+        --muted: #6d675d;
+        --paper: #edf1ed;
+        --paper-2: #fbfaf4;
+        --paper-3: #e1e3d7;
+        --line: rgba(18, 17, 15, 0.15);
+        --wine: #4a0c1b;
+        --wine-soft: #761f37;
+        --earth: #72563a;
+        --acid: #dfff3d;
+        --ice: #dcebea;
+        --white: #fffdf7;
+        --max: 1180px;
+        --narrow: 780px;
+        --shadow: 0 30px 90px rgba(18, 17, 15, 0.18);
+        --font-body: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+        --font-display: "Oranienbaum", Georgia, serif;
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        letter-spacing: 0;
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      p,
+      h1,
+      h2,
+      h3,
+      figure {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      .lead,
+      .text-xl,
+      .body,
+      .hero-meta span,
+      .wine-field b,
+      .specimen b,
+      .proof-strip b,
+      .cert-field b,
+      .bid-panel p,
+      .link-card b,
+      .link-card p {
+        overflow-wrap: anywhere;
+        hyphens: auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 15px clamp(18px, 3vw, 42px);
+        background: rgba(244, 239, 227, 0.84);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(16px);
+      }
+
+      .brand {
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .nav {
+        display: flex;
+        gap: 20px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .nav a {
+        text-decoration: none;
+      }
+
+      .hero {
+        min-height: 100svh;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 72% 24%, rgba(118, 31, 55, 0.36), transparent 30%),
+          linear-gradient(112deg, #050505 0%, #070706 48%, #1b1210 100%);
+        color: var(--white);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 10px;
+        background: var(--acid);
+      }
+
+      .hero-inner {
+        width: min(var(--max), calc(100% - 36px));
+        min-height: 100svh;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(330px, 0.78fr);
+        gap: clamp(28px, 6vw, 90px);
+        align-items: center;
+        padding: 58px 0 78px;
+      }
+
+      .hero-inner > *,
+      .split > *,
+      .process-grid > *,
+      .object-grid > *,
+      .artifact-grid > *,
+      .price-block > * {
+        min-width: 0;
+      }
+
+      .eyebrow {
+        margin-bottom: 22px;
+        color: var(--acid);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      h1 {
+        width: min(100%, 780px);
+        max-width: 780px;
+        margin-bottom: 26px;
+        font-size: clamp(44px, 7vw, 92px);
+        font-family: var(--font-display);
+        line-height: 0.96;
+        font-weight: 400;
+        text-wrap: balance;
+      }
+
+      .lead {
+        max-width: 650px;
+        color: rgba(255, 253, 247, 0.83);
+        font-size: clamp(18px, 1.65vw, 23px);
+        line-height: 1.42;
+      }
+
+      .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        max-width: 760px;
+        margin-top: 42px;
+        background: rgba(223, 255, 61, 0.48);
+        border: 1px solid rgba(223, 255, 61, 0.5);
+      }
+
+      .hero-meta div {
+        min-height: 104px;
+        padding: 18px 16px;
+        background: var(--black);
+      }
+
+      .hero-meta b {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--white);
+        font-size: clamp(26px, 3vw, 40px);
+        line-height: 0.9;
+        white-space: nowrap;
+      }
+
+      .hero-meta span {
+        color: rgba(255, 253, 247, 0.68);
+        font-size: 13px;
+        line-height: 1.38;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .button {
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 18px;
+        background: var(--acid);
+        color: var(--black);
+        border: 1px solid var(--acid);
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+        transition:
+          transform 180ms ease,
+          background 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .button.secondary {
+        background: transparent;
+        color: var(--white);
+        border-color: rgba(255, 253, 247, 0.34);
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+        outline: none;
+      }
+
+      .button.secondary:hover,
+      .button.secondary:focus-visible {
+        background: var(--white);
+        color: var(--black);
+        border-color: var(--white);
+      }
+
+      .button .lucide {
+        width: 17px;
+        height: 17px;
+        stroke-width: 2.5;
+      }
+
+      .charity-note {
+        max-width: 760px;
+        margin-top: 22px;
+        padding: 18px 20px;
+        color: rgba(255, 253, 247, 0.86);
+        border: 1px solid rgba(223, 255, 61, 0.38);
+        background: rgba(255, 253, 247, 0.08);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .hero-visual {
+        align-self: stretch;
+        display: grid;
+        align-items: end;
+        justify-items: center;
+        min-height: 620px;
+      }
+
+      .bottle-stage {
+        position: relative;
+        width: min(430px, 88%);
+      }
+
+      .hero-visual img {
+        width: 100%;
+        max-height: 86svh;
+        object-fit: contain;
+        filter: drop-shadow(0 38px 78px rgba(0, 0, 0, 0.56));
+      }
+
+      .lot-stamp {
+        position: absolute;
+        right: -18px;
+        bottom: 38px;
+        width: min(180px, 52vw);
+        padding: 18px;
+        background: var(--acid);
+        color: var(--black);
+        border: 1px solid rgba(5, 5, 5, 0.2);
+      }
+
+      .lot-stamp span {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .lot-stamp b {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 46px;
+        line-height: 0.9;
+        font-weight: 400;
+      }
+
+      .lot-stamp p {
+        margin: 10px 0 0;
+        font-size: 13px;
+        line-height: 1.35;
+        font-weight: 800;
+      }
+
+      section {
+        padding: clamp(70px, 10vw, 132px) 32px;
+      }
+
+      .wrap {
+        width: min(var(--max), 100%);
+        margin: 0 auto;
+        padding: 0 10px;
+      }
+
+      .narrow {
+        width: min(var(--narrow), 100%);
+        margin: 0 auto;
+        padding: 0 10px;
+      }
+
+      .kicker {
+        margin-bottom: 20px;
+        color: var(--wine);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      h2 {
+        max-width: 980px;
+        margin-bottom: 26px;
+        font-size: clamp(38px, 6vw, 82px);
+        font-family: var(--font-display);
+        line-height: 1.02;
+        font-weight: 400;
+      }
+
+      h3 {
+        margin-bottom: 12px;
+        font-size: clamp(24px, 3vw, 38px);
+        line-height: 1.3;
+      }
+
+      .text-xl {
+        max-width: 900px;
+        color: #29251f;
+        font-size: clamp(21px, 2vw, 30px);
+        line-height: 1.3;
+      }
+
+      .body {
+        color: #302b25;
+        font-size: 18px;
+        line-height: 1.66;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .intro {
+        background: var(--paper-2);
+      }
+
+      .intro .narrow p:last-child {
+        margin-bottom: 0;
+      }
+
+      .route {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 34px 0 0;
+      }
+
+      .route span {
+        padding: 9px 12px;
+        background: var(--black);
+        color: var(--white);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .links {
+        background: var(--black);
+        color: var(--white);
+      }
+
+      .bid-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: rgba(223, 255, 61, 0.5);
+        border: 1px solid rgba(223, 255, 61, 0.5);
+      }
+
+      .bid-panel > div {
+        min-height: 160px;
+        padding: 24px;
+        background: var(--black);
+      }
+
+      .bid-panel > div:first-child {
+        grid-column: span 2;
+        background: var(--acid);
+        color: var(--black);
+      }
+
+      .bid-panel span {
+        display: block;
+        margin-bottom: 14px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .bid-panel b {
+        display: block;
+        color: var(--white);
+        font-size: clamp(28px, 5vw, 68px);
+        font-family: var(--font-display);
+        line-height: 0.95;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      .bid-panel > div:first-child b {
+        color: var(--black);
+      }
+
+      .bid-panel p {
+        margin: 14px 0 0;
+        color: rgba(255, 253, 247, 0.72);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .bid-panel > div:first-child p {
+        color: rgba(5, 5, 5, 0.78);
+      }
+
+      .ritual {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1px;
+        margin-top: 42px;
+        background: rgba(255, 253, 247, 0.18);
+        border: 1px solid rgba(255, 253, 247, 0.18);
+      }
+
+      .ritual article {
+        padding: 22px;
+        background: rgba(255, 253, 247, 0.07);
+      }
+
+      .ritual span {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--acid);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .ritual b {
+        color: var(--white);
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .ritual p {
+        margin: 10px 0 0;
+        color: rgba(255, 253, 247, 0.72);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .links .kicker {
+        color: var(--acid);
+      }
+
+      .links .text-xl,
+      .links .body {
+        color: rgba(255, 253, 247, 0.82);
+      }
+
+      .link-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        margin-top: 42px;
+        background: rgba(223, 255, 61, 0.34);
+        border: 1px solid rgba(223, 255, 61, 0.46);
+      }
+
+      .link-card {
+        min-height: 218px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 24px;
+        background: var(--black);
+        color: var(--white);
+        text-decoration: none;
+        transition:
+          background 180ms ease,
+          color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .link-card:hover,
+      .link-card:focus-visible {
+        background: var(--acid);
+        color: var(--black);
+        transform: translateY(-2px);
+        outline: none;
+      }
+
+      .link-card span {
+        color: var(--acid);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .link-card:hover span,
+      .link-card:focus-visible span {
+        color: var(--black);
+      }
+
+      .link-card b {
+        display: block;
+        margin-top: 14px;
+        font-size: clamp(24px, 2.4vw, 34px);
+        line-height: 1.08;
+      }
+
+      .link-card p {
+        margin: 0;
+        color: rgba(255, 253, 247, 0.7);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .link-card:hover p,
+      .link-card:focus-visible p {
+        color: rgba(5, 5, 5, 0.78);
+      }
+
+      .link-card .lucide {
+        width: 20px;
+        height: 20px;
+        stroke-width: 2.4;
+      }
+
+      .facts-grid,
+      .lot-grid,
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 38px;
+      }
+
+      .fact-card,
+      .lot-card,
+      .faq-item {
+        padding: 24px;
+        background: rgba(255, 253, 247, 0.58);
+        border: 1px solid var(--line);
+      }
+
+      .urban .fact-card,
+      .urban .lot-card,
+      .auction .fact-card,
+      .auction .lot-card {
+        background: rgba(255, 253, 247, 0.08);
+        border-color: rgba(255, 253, 247, 0.16);
+      }
+
+      .fact-card span,
+      .lot-card span,
+      .faq-item span {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--wine);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .urban .fact-card span,
+      .urban .lot-card span,
+      .auction .fact-card span,
+      .auction .lot-card span {
+        color: var(--acid);
+      }
+
+      .fact-card b,
+      .lot-card b {
+        display: block;
+        font-size: clamp(22px, 3vw, 36px);
+        line-height: 1.3;
+      }
+
+      .faq-item h3 {
+        font-size: 22px;
+      }
+
+      .faq-item p {
+        margin-bottom: 0;
+      }
+
+      .plain-list {
+        display: grid;
+        gap: 10px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .plain-list li {
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        color: #302b25;
+        font-size: 18px;
+        line-height: 1.5;
+      }
+
+      .urban .plain-list li,
+      .auction .plain-list li {
+        border-color: rgba(255, 253, 247, 0.16);
+        color: rgba(255, 253, 247, 0.82);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 0.88fr 1.12fr;
+        gap: clamp(28px, 6vw, 88px);
+        align-items: start;
+      }
+
+      .pull {
+        padding: 42px;
+        padding: clamp(26px, 4vw, 48px);
+        background: var(--black);
+        color: var(--white);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .pull p {
+        margin: 0;
+        color: rgba(255, 253, 247, 0.82);
+        font-size: clamp(22px, 3vw, 38px);
+        line-height: 1.3;
+        font-weight: 800;
+      }
+
+      .earth {
+        background: #ded4c1;
+      }
+
+      .chapter {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: clamp(24px, 5vw, 72px);
+        padding: 34px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .chapter:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .chapter-num {
+        color: var(--wine);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .chapter p {
+        max-width: 760px;
+      }
+
+      .urban {
+        background:
+          linear-gradient(90deg, rgba(74, 12, 27, 0.97), rgba(118, 31, 55, 0.92)),
+          var(--wine);
+        color: var(--white);
+      }
+
+      .urban .kicker {
+        color: var(--acid);
+      }
+
+      .urban .text-xl,
+      .urban .body {
+        color: rgba(255, 253, 247, 0.83);
+      }
+
+      .two-text {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(22px, 5vw, 70px);
+        margin-top: 42px;
+      }
+
+      .two-text article {
+        padding-top: 22px;
+        border-top: 1px solid rgba(255, 253, 247, 0.22);
+      }
+
+      .urban .two-text h3 {
+        color: var(--white);
+      }
+
+      .variety-note {
+        margin-top: 42px;
+        padding: 42px;
+        border: 1px solid rgba(223, 255, 61, 0.62);
+        background: rgba(255, 253, 247, 0.07);
+      }
+
+      .variety-note h3 {
+        color: var(--white);
+      }
+
+      .variety-line {
+        margin: 18px 0 0;
+        color: var(--acid);
+        font-size: clamp(30px, 4.8vw, 62px);
+        font-family: var(--font-display);
+        line-height: 1.05;
+        font-weight: 400;
+      }
+
+      .wine-passport {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        margin-top: 42px;
+        border: 1px solid rgba(223, 255, 61, 0.44);
+        background: rgba(223, 255, 61, 0.44);
+      }
+
+      .wine-field {
+        min-height: 122px;
+        padding: 22px;
+        background: rgba(255, 253, 247, 0.08);
+      }
+
+      .wine-field span {
+        display: block;
+        margin-bottom: 10px;
+        color: rgba(255, 253, 247, 0.62);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .wine-field b {
+        color: var(--white);
+        font-size: 20px;
+        line-height: 1.34;
+      }
+
+      .wine-field.wide {
+        grid-column: span 3;
+      }
+
+      .section-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .urban .section-actions .button,
+      .auction .section-actions .button {
+        background: var(--acid);
+        color: var(--black);
+        border-color: var(--acid);
+      }
+
+      .object .section-actions .button,
+      .artifact .section-actions .button,
+      .shelter .section-actions .button,
+      .certificate .section-actions .button {
+        background: var(--wine);
+        color: var(--white);
+        border-color: var(--wine);
+      }
+
+      .specimen {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        margin-top: 34px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+
+      .specimen div {
+        min-height: 132px;
+        padding: 20px;
+        background: rgba(255, 253, 247, 0.66);
+      }
+
+      .specimen span {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--wine);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .specimen b {
+        display: block;
+        font-size: clamp(22px, 2.1vw, 28px);
+        line-height: 1.12;
+      }
+
+      .shelter {
+        background: #d8d2c2;
+      }
+
+      .shelter-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+        color: var(--wine);
+        font-weight: 900;
+        text-decoration: none;
+        border-bottom: 1px solid currentColor;
+      }
+
+      .shelter-link .lucide {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.4;
+      }
+
+      .shelter-link + .shelter-link {
+        margin-left: 18px;
+      }
+
+      .process {
+        background: var(--paper);
+      }
+
+      .process-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+        gap: clamp(28px, 6vw, 80px);
+        align-items: center;
+      }
+
+      .process-visual {
+        padding: 18px;
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      .process-visual img {
+        width: 100%;
+      }
+
+      .steps {
+        display: grid;
+        gap: 18px;
+        margin-top: 34px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 16px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .step b {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--wine);
+        color: var(--white);
+        font-size: 13px;
+      }
+
+      .step h3 {
+        margin-bottom: 6px;
+        font-size: 24px;
+      }
+
+      .step p {
+        margin-bottom: 0;
+      }
+
+      .quote-band {
+        background: var(--black);
+        color: var(--white);
+      }
+
+      .quote-band .wrap {
+        display: grid;
+        grid-template-columns: 0.66fr 1.34fr;
+        gap: clamp(24px, 6vw, 92px);
+        align-items: start;
+      }
+
+      .quote-band .kicker {
+        color: var(--acid);
+      }
+
+      .quote {
+        max-width: 920px;
+        font-size: clamp(32px, 5.8vw, 86px);
+        font-family: var(--font-display);
+        line-height: 1.3;
+        font-weight: 400;
+      }
+
+      .object {
+        background: #e8dfcf;
+      }
+
+      .object-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(28px, 6vw, 82px);
+        align-items: center;
+      }
+
+      .bottle-card {
+        background: #ece9df;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .bottle-card img {
+        width: 100%;
+      }
+
+      .material-list {
+        display: grid;
+        gap: 18px;
+        margin-top: 32px;
+      }
+
+      .material {
+        padding: 20px 0 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .material h3 {
+        margin-bottom: 8px;
+        font-size: 24px;
+      }
+
+      .artifact {
+        background: var(--paper-2);
+      }
+
+      .artifact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 42px;
+      }
+
+      .image-panel {
+        min-height: 440px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: #e9e7dc;
+        border: 1px solid var(--line);
+      }
+
+      .image-panel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .image-panel.contain img {
+        width: 88%;
+        height: auto;
+        object-fit: contain;
+      }
+
+      .auction {
+        background: var(--black);
+        color: var(--white);
+      }
+
+      .auction .kicker {
+        color: var(--acid);
+      }
+
+      .auction .text-xl,
+      .auction .body {
+        color: rgba(255, 253, 247, 0.82);
+      }
+
+      .price-block {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+        gap: 18px;
+      }
+
+      .price {
+        padding: 52px;
+        border: 1px solid var(--acid);
+      }
+
+      .price b {
+        display: block;
+        color: var(--acid);
+        font-size: clamp(40px, 6.2vw, 84px);
+        font-family: var(--font-display);
+        line-height: 1.3;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      .price span {
+        display: block;
+        margin-top: 20px;
+        color: rgba(255, 253, 247, 0.7);
+        font-size: 16px;
+        line-height: 1.54;
+      }
+
+      .price-copy {
+        padding: 52px;
+        background: rgba(255, 253, 247, 0.07);
+        border: 1px solid rgba(255, 253, 247, 0.12);
+      }
+
+      .auction-flow {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        margin-top: 18px;
+        background: rgba(255, 253, 247, 0.16);
+        border: 1px solid rgba(255, 253, 247, 0.16);
+      }
+
+      .auction-flow article {
+        min-height: 188px;
+        padding: 22px;
+        background: rgba(255, 253, 247, 0.07);
+      }
+
+      .auction-flow span {
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        margin-bottom: 18px;
+        border: 1px solid var(--acid);
+        color: var(--acid);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .auction-flow b {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--white);
+        font-size: 20px;
+        line-height: 1.2;
+      }
+
+      .auction-flow p {
+        margin: 0;
+        color: rgba(255, 253, 247, 0.72);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .certificate {
+        background: var(--paper);
+      }
+
+      .proof-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        margin-top: 42px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+
+      .proof-strip article {
+        min-height: 170px;
+        padding: 22px;
+        background: var(--paper-2);
+      }
+
+      .proof-strip span {
+        display: block;
+        margin-bottom: 14px;
+        color: var(--wine);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .proof-strip b {
+        display: block;
+        margin-bottom: 10px;
+        font-size: clamp(20px, 1.8vw, 24px);
+        line-height: 1.16;
+      }
+
+      .proof-strip p {
+        margin: 0;
+        color: #302b25;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .cert {
+        margin-top: 44px;
+        padding: clamp(30px, 5vw, 62px);
+        background: #fffdf7;
+        border: 2px solid var(--earth);
+        outline: 1px solid rgba(114, 86, 58, 0.2);
+        outline-offset: -14px;
+      }
+
+      .cert-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 28px;
+        align-items: start;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 28px;
+      }
+
+      .cert-head h2 {
+        margin: 0 0 10px;
+        font-size: clamp(34px, 5vw, 68px);
+      }
+
+      .seal {
+        flex: none;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--wine);
+      }
+
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+
+      .cert-field {
+        padding: 20px;
+        background: var(--paper-2);
+      }
+
+      .cert-field span {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .cert-field b {
+        font-size: 18px;
+        line-height: 1.25;
+      }
+
+      .cert-field:last-child:nth-child(odd) {
+        grid-column: span 2;
+      }
+
+      .sources {
+        padding: 46px 0 54px;
+        background: #d9cfbd;
+      }
+
+      .sources p {
+        max-width: 900px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.56;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 28px clamp(18px, 3vw, 42px);
+        background: var(--black);
+        color: rgba(255, 253, 247, 0.7);
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .nav {
+          display: none;
+        }
+
+        .link-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero-inner,
+        .split,
+        .process-grid,
+        .quote-band .wrap,
+        .object-grid,
+        .artifact-grid,
+        .price-block,
+        .auction-flow,
+        .specimen,
+        .proof-strip,
+        .facts-grid,
+        .lot-grid,
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-visual {
+          min-height: 460px;
+          align-items: center;
+        }
+
+        .hero-meta,
+        .bid-panel,
+        .cert-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .chapter {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .two-text {
+          grid-template-columns: 1fr;
+        }
+
+        .wine-passport {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .bid-panel > div:first-child {
+          grid-column: span 2;
+        }
+
+        .wine-field.wide {
+          grid-column: span 2;
+        }
+      }
+
+      @media (max-width: 560px) {
+        section {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .link-grid {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 48px;
+          line-height: 0.98;
+        }
+
+        .hero-meta,
+        .bid-panel,
+        .cert-grid,
+        .wine-passport {
+          grid-template-columns: 1fr;
+        }
+
+        .bid-panel > div:first-child {
+          grid-column: span 1;
+        }
+
+        .cert-field:last-child:nth-child(odd) {
+          grid-column: span 1;
+        }
+
+        .lot-stamp {
+          right: 0;
+          bottom: 18px;
+        }
+
+        .wine-field.wide {
+          grid-column: span 1;
+        }
+
+        .text-xl,
+        .lead {
+          font-size: 20px;
+        }
+
+        .cert-head,
+        .footer {
+          display: block;
+        }
+
+        .seal {
+          margin-top: 18px;
+        }
+
+        .footer span {
+          display: block;
+          margin-bottom: 8px;
+        }
+
+        .shelter-link + .shelter-link {
+          margin-left: 0;
+        }
+
+        .pull,
+        .variety-note,
+        .price,
+        .price-copy,
+        .bid-panel > div {
+          padding: 26px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 0;
+        }
+
+        html,
+        body {
+          width: 210mm;
+          background: var(--paper);
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .topbar {
+          position: static;
+          padding: 14mm 13mm 7mm;
+          background: var(--paper);
+          border-bottom: 0;
+          backdrop-filter: none;
+        }
+
+        .brand {
+          font-size: 11pt;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .footer {
+          display: none;
+        }
+
+        .hero {
+          min-height: auto;
+          break-after: page;
+        }
+
+        .hero-inner {
+          width: calc(100% - 26mm);
+          min-height: auto;
+          grid-template-columns: minmax(0, 1fr) 58mm;
+          gap: 10mm;
+          padding: 18mm 0 20mm;
+        }
+
+        .eyebrow {
+          margin-bottom: 7mm;
+          font-size: 10pt;
+        }
+
+        h1 {
+          max-width: 128mm;
+          margin-bottom: 8mm;
+          font-size: 25pt;
+          line-height: 1.12;
+        }
+
+        .lead {
+          max-width: none;
+          font-size: 15.4pt;
+          line-height: 1.3;
+        }
+
+        .hero-meta {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          margin-top: 11mm;
+        }
+
+        .hero-meta div {
+          min-height: 28mm;
+          padding: 5mm;
+        }
+
+        .hero-meta b {
+          font-size: 20pt;
+        }
+
+        .hero-meta span {
+          font-size: 9.5pt;
+        }
+
+        .hero-visual {
+          min-height: auto;
+          align-items: center;
+        }
+
+        .hero-visual img {
+          width: 58mm;
+          max-height: 148mm;
+        }
+
+        section {
+          padding: 19mm 0;
+        }
+
+        .earth,
+        .links,
+        .urban,
+        .process,
+        .object,
+        .artifact,
+        .shelter,
+        .auction,
+        .certificate {
+          break-before: page;
+        }
+
+        .wrap,
+        .narrow {
+          width: calc(100% - 26mm);
+          padding: 0;
+        }
+
+        h2 {
+          font-size: 38pt;
+          line-height: 0.96;
+        }
+
+        h3 {
+          font-size: 21pt;
+        }
+
+        .text-xl {
+          font-size: 16pt;
+        }
+
+        .body {
+          font-size: 11.7pt;
+          line-height: 1.52;
+        }
+
+        .split,
+        .process-grid,
+        .quote-band .wrap,
+        .object-grid,
+        .price-block,
+        .specimen,
+        .proof-strip {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .two-text,
+        .artifact-grid,
+        .bid-panel,
+        .cert-grid,
+        .wine-passport {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .bid-panel > div:first-child {
+          grid-column: span 2;
+        }
+
+        .wine-field.wide {
+          grid-column: span 2;
+        }
+
+        .chapter,
+        .split,
+        .process-grid,
+        .object-grid,
+        .step,
+        .material,
+        .price-block,
+        .bid-panel,
+        .ritual,
+        .specimen,
+        .proof-strip,
+        .cert,
+        .variety-note,
+        .wine-passport,
+        .image-panel,
+        .bottle-card,
+        .process-visual {
+          break-inside: avoid;
+        }
+
+        .chapter {
+          grid-template-columns: 38mm minmax(0, 1fr);
+          padding: 8mm 0;
+        }
+
+        .pull {
+          padding: 10mm;
+        }
+
+        .pull p {
+          font-size: 22pt;
+        }
+
+        .variety-line {
+          font-size: 34pt;
+        }
+
+        .process-visual,
+        .image-panel {
+          min-height: auto;
+        }
+
+        .quote {
+          font-size: 43pt;
+        }
+
+        .price b {
+          font-size: 44pt;
+        }
+
+        .cert {
+          outline-offset: -4mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Землянка в тайге × Urban Winery</div>
+      <nav class="nav" aria-label="Разделы страницы">
+        <a href="#links">Ссылки</a>
+        <a href="#origin">Происхождение</a>
+        <a href="#winter">Мороз</a>
+        <a href="#object">Предмет</a>
+        <a href="#shelter">Приют</a>
+        <a href="#auction">Аукцион</a>
+        <a href="#certificate">Итог</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">Благотворительный аукцион / 18+</p>
+            <h1>Одна бутылка, которую нельзя повторить</h1>
+            <p class="lead">
+              Urban Winery создали вино из Каберне Фран и Пти Мансан урожая 2023 года. Мы привезли его в Сибирь, выморозили возле землянки при температуре около −12 °C, закрепили вишнёвым и обычным бренди и вручную разлили в бутылки по 750 мл. Только одна бутылка будет продана на благотворительном аукционе.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#auction">Как сделать ставку <span data-lucide="gavel" aria-hidden="true"></span></a>
+              <a class="button secondary" href="#shelter">Помочь приюту без торгов <span data-lucide="heart-handshake" aria-hidden="true"></span></a>
+              <a class="button secondary" href="#links">Все ссылки проекта <span data-lucide="map" aria-hidden="true"></span></a>
+            </div>
+            <p class="charity-note">
+              Вся благотворительная сумма победителя будет передана Приюту Академгородка.
+            </p>
+            <div class="hero-meta">
+              <div>
+                <b>1</b>
+                <span>бутылка объёмом 750 мл, единственная из партии, которая будет выставлена на продажу</span>
+              </div>
+              <div>
+                <b>30&nbsp;000&nbsp;₽</b>
+                <span>начальная ставка, минимальный шаг торгов: 5&nbsp;000 рублей</span>
+              </div>
+              <div>
+                <b>чат</b>
+                <span>ставки принимаются в комментариях к аукционному посту в Telegram</span>
+              </div>
+            </div>
+          </div>
+          <figure class="hero-visual">
+            <div class="bottle-stage">
+              <img src="assets/bottle-burgundy-single.png" alt="Бутылка вина Землянки в тайге и Urban Winery с бордовым сургучом на пробке" />
+              <figcaption class="lot-stamp">
+                <span>Лот аукциона</span>
+                <b>№1</b>
+                <p>единственная бутылка в открытой продаже</p>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="intro">
+        <div class="narrow">
+          <p class="kicker">Главная идея</p>
+          <p class="text-xl">
+            Виноград вырос на Кубани. Вино создали профессиональные виноделы Urban Winery. Затем оно приехало через всю страну в Сибирь, вымерзло возле землянки и было разлито вручную.
+          </p>
+          <p class="body">
+            На аукцион выставляется не обычная бутылка алкоголя, а право стать владельцем единственного публично продаваемого артефакта этой истории. Остальные бутылки находятся у участников проекта, были использованы для дегустаций или сохранились как личные экземпляры авторов. Открытой продажи остальных бутылок не будет.
+          </p>
+          <div class="route" aria-label="Маршрут вина">
+            <span>Кубань</span>
+            <span>Urban Winery</span>
+            <span>Москва</span>
+            <span>Сибирь</span>
+            <span>землянка</span>
+            <span>мороз</span>
+            <span>аукцион</span>
+            <span>Приют Академгородка</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="links" id="links">
+        <div class="wrap">
+          <p class="kicker">Куда перейти</p>
+          <h2>Навигация по всей истории</h2>
+          <p class="text-xl">
+            Все точки входа в одном месте: торги, история Землянки, Urban Winery, Collide и Приют Академгородка.
+          </p>
+          <div class="link-grid" aria-label="Ссылки проекта">
+            <a class="link-card" href="#auction">
+              <div>
+                <span>Аукцион</span>
+                <b>Где делать ставку</b>
+              </div>
+              <p>Ставки идут в комментариях к аукционному посту в Telegram.</p>
+              <span data-lucide="message-circle" aria-hidden="true"></span>
+            </a>
+            <a class="link-card" href="https://t.me/+HMvj_towpORkZTBi" target="_blank" rel="noopener">
+              <div>
+                <span>Землянка</span>
+                <b>Землянка</b>
+              </div>
+              <p>Строительство, встречи, эксперимент с вином и обсуждения.</p>
+              <span data-lucide="external-link" aria-hidden="true"></span>
+            </a>
+            <a class="link-card" href="https://urbanwinery.ru/" target="_blank" rel="noopener">
+              <div>
+                <span>Вино</span>
+                <b>Urban Winery</b>
+              </div>
+              <p>Винодельня, которая сделала исходное вино.</p>
+              <span data-lucide="external-link" aria-hidden="true"></span>
+            </a>
+            <a class="link-card" href="https://collide.team/ru" target="_blank" rel="noopener">
+              <div>
+                <span>Образ</span>
+                <b>Collide</b>
+              </div>
+              <p>Команда визуальной части: концепция, этикетка, характер бутылки.</p>
+              <span data-lucide="external-link" aria-hidden="true"></span>
+            </a>
+            <a class="link-card" href="https://t.me/sobakinakadem" target="_blank" rel="noopener">
+              <div>
+                <span>Получатель помощи</span>
+                <b>Приют Академгородка</b>
+              </div>
+              <p>Новости, животные, текущие нужды и помощь напрямую.</p>
+              <span data-lucide="external-link" aria-hidden="true"></span>
+            </a>
+            <a class="link-card" href="https://t.me/sobakinakadem/6802" target="_blank" rel="noopener">
+              <div>
+                <span>Помощь без торгов</span>
+                <b>Ссылки приюта</b>
+              </div>
+              <p>Пожертвования, корм, волонтёрство и другие способы помощи.</p>
+              <span data-lucide="external-link" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="earth" id="origin">
+        <div class="wrap">
+          <div class="split">
+            <div class="pull">
+              <p>Землянка никогда не была коммерческим проектом. Это была немного безумная, но понятная идея: собраться с друзьями и построить в лесу настоящее место своими руками.</p>
+            </div>
+            <div>
+              <p class="kicker">Землянка</p>
+              <h2>Место, которое началось с лопат и друзей</h2>
+              <p class="body">
+                В мае 2024 года группа друзей начала строить землянку в лесу возле Академгородка. Изначально выбрали участок около 3 × 4 метра. Дальше были котлован, грунт, материалы, стены, крыша, гидроизоляция, печь и место для встреч.
+              </p>
+              <p class="body">
+                К проекту постепенно присоединялись друзья и знакомые. Люди приезжали на несколько часов, помогали руками, привозили материалы и становились частью сообщества. Вся история документировалась в Telegram: фотографии, видео, этапы строительства, внутренние шутки и жизнь землянки.
+              </p>
+            </div>
+          </div>
+
+          <div style="margin-top: 54px">
+            <article class="chapter">
+              <div class="chapter-num">Май 2024</div>
+              <div>
+                <h3>Сначала был котлован</h3>
+                <p class="body">
+                  Без бизнес-плана и презентации для партнёров. Просто желание поработать руками, собираться с друзьями и сделать в лесу место, у которого будет своя локальная история.
+                </p>
+              </div>
+            </article>
+            <article class="chapter">
+              <div class="chapter-num">Друзья</div>
+              <div>
+                <h3>Urban Winery были внутри этой истории</h3>
+                <p class="body">
+                  Они не просто передали готовое вино для формальной коллаборации. Представители Urban Winery лично приезжали к землянке, копали вместе с командой, участвовали в жизни проекта, обсуждали винный эксперимент и отвечали за профессиональную винную часть.
+                </p>
+              </div>
+            </article>
+            <article class="chapter">
+              <div class="chapter-num">Зима</div>
+              <div>
+                <h3>Так появилась идея вина</h3>
+                <p class="body">
+                  Из этой дружбы появилась идея соединить авторское виноделие с настоящей сибирской зимой. Вино Urban Winery привезли из Москвы в Новосибирск, перелили в пятилитровые ёмкости и разместили возле землянки.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="urban">
+        <div class="wrap">
+          <p class="kicker">Urban Winery</p>
+          <h2>Городская винодельня, которая стала соавтором</h2>
+          <p class="text-xl">
+            Urban Winery — современная городская винодельня полного цикла в Москве. Она находится в исторической усадьбе Савиных–Закревских XVIII века и объединяет винодельню, ресторан, винный паб и ботлшоп.
+          </p>
+          <div class="two-text">
+            <article>
+              <h3>Не просто известный винный проект</h3>
+              <p class="body">
+                Для нас Urban Winery это друзья. Они лично участвовали в строительстве землянки, приезжали копать вместе с нами и сопровождали весь винный эксперимент.
+              </p>
+            </article>
+            <article>
+              <h3>Не обычная коллаборация</h3>
+              <p class="body">
+                Здесь один бренд не передал другому готовый продукт. Вино и землянка встретились в реальной жизни, среди земли, лопат, снега, мороза и общей работы.
+              </p>
+            </article>
+          </div>
+          <div class="section-actions">
+            <a class="button" href="https://urbanwinery.ru/" target="_blank" rel="noopener">Сайт Urban Winery <span data-lucide="external-link" aria-hidden="true"></span></a>
+          </div>
+          <div class="wine-passport" aria-label="Паспорт исходного вина Urban Winery">
+            <div class="wine-field">
+              <span>Исходное вино</span>
+              <b>Urban Winery: Cabernet Franc / Petit Manseng</b>
+            </div>
+            <div class="wine-field">
+              <span>Год</span>
+              <b>2023</b>
+            </div>
+            <div class="wine-field">
+              <span>Регион</span>
+              <b>Кубань, долина Лефкадия</b>
+            </div>
+            <div class="wine-field">
+              <span>Виноделы</span>
+              <b>Арсений Гордиенко, Михаил Николаев</b>
+            </div>
+            <div class="wine-field">
+              <span>Исходный тираж</span>
+              <b>1500 бутылок</b>
+            </div>
+            <div class="wine-field">
+              <span>Исходная крепость</span>
+              <b>13,5%</b>
+            </div>
+            <div class="wine-field wide">
+              <span>Профиль исходного вина</span>
+              <b>Сочное ягодное вино с хорошей кислотностью и мягким танином: садовые ягоды, клубника, сливки и леденцы «клубника со сливками».</b>
+            </div>
+          </div>
+          <div class="variety-note">
+            <h3>Что было в основе</h3>
+            <p class="body">
+              Это совместная работа двух друзей с разными взглядами на виноделие. С одной стороны, большие объёмы и чистые культуры дрожжей. С другой, малые тиражи, дикие дрожжи и минимальное добавление серы. В результате появилось одно из самых понятных и дружелюбных вин линейки Urban Winery.
+            </p>
+            <p class="variety-line">Cabernet Franc<br />Petit Manseng</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="process" id="winter">
+        <div class="wrap process-grid">
+          <div>
+            <p class="kicker">Технология</p>
+            <h2>Здесь мороз был частью рецепта</h2>
+            <p class="body">
+              Для эксперимента в Сибирь привезли около 26 литров молодого вина Urban Winery. Его перелили в пятилитровые ёмкости и оставили возле землянки при температуре около −12 °C.
+            </p>
+            <p class="body">
+              Во время замерзания часть воды превратилась в лёд. Лёд отделили, а в ёмкостях осталось около 20,55 литра более концентрированного вина. Затем добавили один литр крепкой части: 0,5 литра вишнёвого бренди и 0,5 литра обычного. Бренди составляет около 4,6% итогового объёма напитка.
+            </p>
+          </div>
+          <figure class="process-visual">
+            <img src="assets/ice-concept.png" alt="Прозрачная ледяная глыба как образ сибирского вымораживания" />
+          </figure>
+        </div>
+
+        <div class="wrap">
+          <div class="steps">
+            <article class="step">
+              <b>1</b>
+              <div>
+                <h3>Около 26 литров приехали из Москвы</h3>
+                <p class="body">Вино Urban Winery доставили в Новосибирск и подготовили для эксперимента возле землянки.</p>
+              </div>
+            </article>
+            <article class="step">
+              <b>2</b>
+              <div>
+                <h3>Пятилитровые ёмкости оставили на морозе</h3>
+                <p class="body">При замерзании первой отделяется часть воды. Поэтому оставшееся вино становится более концентрированным по вкусу, аромату, кислотности, сахарам и алкоголю.</p>
+              </div>
+            </article>
+            <article class="step">
+              <b>3</b>
+              <div>
+                <h3>После отделения льда осталось около 20,55 литра</h3>
+                <p class="body">Это не повторение классического ледяного вина из замороженного винограда. Здесь вымораживалось уже готовое вино, поэтому это другой технологический эксперимент.</p>
+              </div>
+            </article>
+            <article class="step">
+              <b>4</b>
+              <div>
+                <h3>Вино закрепили бренди и разлили вручную</h3>
+                <p class="body">После крепления общий объём составил около 21,55 литра до розлива и последующих потерь. Точную итоговую крепость без измерения готового продукта мы не указываем.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote-band">
+        <div class="wrap">
+          <p class="kicker">Почему это редко</p>
+          <div class="quote">Эту историю можно попытаться повторить, но невозможно повторить её в точности.</div>
+        </div>
+      </section>
+
+      <section class="object" id="object">
+        <div class="wrap object-grid">
+          <figure class="bottle-card">
+            <img src="assets/bottle-burgundy-pair.png" alt="Концепт бутылки с бордовым сургучом и белой этикеткой" />
+          </figure>
+          <div>
+            <p class="kicker">Лот</p>
+            <h2>Одна бутылка, которую мы решили продать</h2>
+            <p class="body">
+              В основе этой бутылки конкретный урожай 2023 года, конкретная партия Urban Winery, одна сибирская зима, определённая температура, землянка и люди, которые участвовали в процессе. Часть вина ушла вместе со льдом. Часть была потеряна на технологических этапах. Несколько бутылок были открыты во время дегустаций и встреч.
+            </p>
+            <p class="body">
+              Из всей небольшой партии сохранилось ограниченное количество бутылок. Только одна из них будет когда-либо выставлена на продажу.
+            </p>
+            <div class="material-list">
+              <article class="material">
+                <h3>В составе лота</h3>
+                <p class="body">Одна бутылка 750 мл, индивидуальный номер, авторская этикетка, ручное запечатывание сургучом, сертификат происхождения и краткая история создания партии.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="artifact">
+        <div class="wrap">
+          <p class="kicker">Образ</p>
+          <h2>Бутылка стала законченным предметом</h2>
+          <p class="text-xl">
+            За концепцию и визуальный характер проекта отвечали наши друзья из Collide. Они помогли превратить эксперимент с пятилитровыми ёмкостями в сибирском лесу в законченную историю с собственным образом, этикеткой и оформлением бутылок.
+          </p>
+          <div class="section-actions">
+            <a class="button" href="https://collide.team/ru" target="_blank" rel="noopener">Сайт Collide <span data-lucide="external-link" aria-hidden="true"></span></a>
+          </div>
+          <div class="artifact-grid">
+            <figure class="image-panel contain">
+              <img src="assets/ice-concept.png" alt="Концепт прозрачной глыбы как части оформления лота" />
+            </figure>
+            <figure class="image-panel">
+              <img src="assets/bottle-burgundy-full.png" alt="Бутылки с бордовым сургучом и белой этикеткой" />
+            </figure>
+          </div>
+          <div class="lot-grid">
+            <article class="lot-card">
+              <span>Этикетка</span>
+              <b>Авторская графика проекта</b>
+              <p class="body">Белая этикетка, чистое стекло и бордовый сургуч работают не как декор ради декора, а как спокойная форма для истории.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="shelter" id="shelter">
+        <div class="wrap">
+          <p class="kicker">Куда идут деньги</p>
+          <h2>У бутылки будет один владелец. Помочь могут все.</h2>
+          <p class="text-xl">
+            Приют Академгородка содержится благодаря пожертвованиям благотворителей и помощи добровольцев. Здесь живут сотни собак. Приют занимается их ежедневным содержанием, лечением, кормлением, выгулом и поиском новых семей.
+          </p>
+          <div class="two-text">
+            <article>
+              <h3>Почему именно приют</h3>
+              <p class="body">
+                Мы могли продать бутылку и потратить деньги на следующую стройку. Но землянка сама появилась благодаря людям, которые приезжали и помогали без обязательств и выгоды. Поэтому мы решили передать эту поддержку дальше, месту, которое тоже существует благодаря обычным людям.
+              </p>
+            </article>
+            <article>
+              <h3>На что пойдут средства</h3>
+              <p class="body">
+                Средства будут направлены на самые срочные текущие нужды Приюта Академгородка: питание, лечение, лекарства и содержание собак. Представители приюта определят, какая потребность будет наиболее критичной на момент передачи денег.
+              </p>
+            </article>
+          </div>
+          <div class="facts-grid">
+            <article class="fact-card">
+              <span>Аукцион</span>
+              <b>Чем выше финальная ставка, тем больше помощи получат животные.</b>
+            </article>
+            <article class="fact-card">
+              <span>Помощь без торгов</span>
+              <b>Можно сделать пожертвование напрямую, привезти корм, приехать на выгул или познакомиться с собакой, которая ищет дом.</b>
+            </article>
+          </div>
+          <a class="shelter-link" href="https://t.me/sobakinakadem" target="_blank" rel="noopener">Приют Академгородка в Telegram <span data-lucide="external-link" aria-hidden="true"></span></a>
+          <a class="shelter-link" href="https://t.me/sobakinakadem/6802" target="_blank" rel="noopener">Актуальные ссылки приюта <span data-lucide="external-link" aria-hidden="true"></span></a>
+        </div>
+      </section>
+
+      <section class="auction" id="auction">
+        <div class="wrap">
+          <p class="kicker">Механика аукциона</p>
+          <h2>Открытые торги с повышением ставок</h2>
+          <p class="text-xl">
+            На аукцион выставляется одна бутылка объёмом 750 мл. Ставки принимаются в комментариях к аукционному посту в Telegram: участники просто пишут новую сумму и повышают текущую ставку.
+          </p>
+          <div class="bid-panel" aria-label="Панель аукциона">
+            <div>
+              <span>Актуальная ставка</span>
+              <b>30&nbsp;000&nbsp;₽</b>
+              <p>До первой ставки актуальна стартовая сумма. После запуска актуальная сумма будет повторяться в закреплённом комментарии Telegram.</p>
+            </div>
+            <div>
+              <span>Минимальный шаг</span>
+              <b>5&nbsp;000&nbsp;₽</b>
+              <p>Следующая ставка должна быть выше текущей минимум на пять тысяч рублей.</p>
+            </div>
+            <div>
+              <span>Место торгов</span>
+              <b>Telegram</b>
+              <p>Участник пишет новую сумму отдельным комментарием под аукционным постом.</p>
+            </div>
+          </div>
+          <div class="auction-flow" aria-label="Как работает аукцион">
+            <article>
+              <span>1</span>
+              <b>Открываете пост</b>
+              <p>Аукцион проходит в Telegram. Место для ставок: комментарии под основным аукционным постом.</p>
+            </article>
+            <article>
+              <span>2</span>
+              <b>Пишете сумму</b>
+              <p>Старт: 30&nbsp;000 рублей. Дальше участники повышают ставку минимум на 5&nbsp;000 рублей.</p>
+            </article>
+            <article>
+              <span>3</span>
+              <b>Следите за веткой</b>
+              <p>Новая актуальная сумма видна прямо в комментариях. Можно вернуться и предложить больше.</p>
+            </article>
+            <article>
+              <span>4</span>
+              <b>Ждёте финал</b>
+              <p>Жёсткого дедлайна нет. Закрытие торгов и итоговую сумму мы объявим отдельным сообщением.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="certificate" id="certificate">
+        <div class="wrap">
+          <p class="kicker">Прозрачность</p>
+          <h2>Вся благотворительная сумма передаётся приюту</h2>
+          <p class="text-xl">
+            После финала публикуем итоговую сумму, подтверждение перевода средств и комментарий приюта.
+          </p>
+          <div class="proof-strip" aria-label="Публичный след после аукциона">
+            <article>
+              <span>1</span>
+              <b>Финальная ставка</b>
+              <p>Публикуем итоговую сумму.</p>
+            </article>
+            <article>
+              <span>2</span>
+              <b>Итог торгов</b>
+              <p>Фиксируем результат без лишних персональных деталей.</p>
+            </article>
+            <article>
+              <span>3</span>
+              <b>Перевод средств</b>
+              <p>Показываем подтверждение перевода приюту.</p>
+            </article>
+            <article>
+              <span>4</span>
+              <b>Ответ приюта</b>
+              <p>Добавляем короткий комментарий о помощи.</p>
+            </article>
+          </div>
+          <article class="cert">
+            <div class="cert-head">
+              <div>
+                <h2>Землянка × Urban Winery</h2>
+                <p class="body muted">Сертификат происхождения / благотворительный аукцион</p>
+              </div>
+              <div class="seal" aria-hidden="true"></div>
+            </div>
+            <div class="cert-grid">
+              <div class="cert-field">
+                <span>Лот</span>
+                <b>Одна бутылка 750 мл</b>
+              </div>
+              <div class="cert-field">
+                <span>Номер</span>
+                <b>Индивидуальный номер бутылки</b>
+              </div>
+              <div class="cert-field">
+                <span>Исходное вино</span>
+                <b>Urban Winery: Cabernet Franc / Petit Manseng, 2023</b>
+              </div>
+              <div class="cert-field">
+                <span>Регион</span>
+                <b>Кубань, долина Лефкадия</b>
+              </div>
+              <div class="cert-field">
+                <span>Виноделы</span>
+                <b>Арсений Гордиенко / Михаил Николаев</b>
+              </div>
+              <div class="cert-field">
+                <span>Метод</span>
+                <b>Вымораживание готового вина сибирским морозом</b>
+              </div>
+              <div class="cert-field">
+                <span>Получатель средств</span>
+                <b>Приют Академгородка</b>
+              </div>
+              <div class="cert-field">
+                <span>Формат торгов</span>
+                <b>Ставки в комментариях Telegram</b>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>Землянка в тайге × Urban Winery</span>
+      <span>Благотворительный аукцион одной бутылки / вся сумма победителя: Приюту Академгородка / 18+</span>
+    </footer>
+    <script defer src="https://cdn.jsdelivr.net/npm/lucide@1.24.0/dist/umd/lucide.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion || !window.gsap || !window.ScrollTrigger) {
+          return;
+        }
+
+        const { gsap } = window;
+        gsap.registerPlugin(window.ScrollTrigger);
+
+        gsap.from(".topbar", {
+          y: -22,
+          autoAlpha: 0,
+          duration: 0.7,
+          ease: "power3.out",
+        });
+
+        gsap.from(".hero .eyebrow, .hero h1, .hero .lead, .hero-meta", {
+          y: 34,
+          autoAlpha: 0,
+          duration: 0.95,
+          ease: "power3.out",
+          stagger: 0.1,
+        });
+
+        gsap.from(".hero-visual img", {
+          y: 54,
+          rotate: -3,
+          autoAlpha: 0,
+          duration: 1.15,
+          delay: 0.12,
+          ease: "expo.out",
+        });
+
+        gsap.to(".hero-visual img", {
+          yPercent: -7,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        gsap.utils.toArray("main > section:not(.hero)").forEach((section) => {
+          const revealItems = section.querySelectorAll(
+            ".kicker, h2, .text-xl, .body, .pull, .chapter, .link-card, .bid-panel > div, .ritual article, .step, .wine-field, .variety-note, .process-visual, .quote, .bottle-card, .material, .specimen div, .image-panel, .price, .price-copy, .auction-flow article, .proof-strip article, .cert, .cert-field"
+          );
+
+          if (!revealItems.length) {
+            return;
+          }
+
+          gsap.from(revealItems, {
+            y: 28,
+            autoAlpha: 0,
+            duration: 0.78,
+            ease: "power3.out",
+            stagger: 0.045,
+            scrollTrigger: {
+              trigger: section,
+              start: "top 72%",
+              once: true,
+            },
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
