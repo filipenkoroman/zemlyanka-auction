@@ -119,12 +119,10 @@
       }
 
       .hero {
-        min-height: 100svh;
         position: relative;
         overflow: hidden;
-        background:
-          radial-gradient(circle at 72% 24%, rgba(118, 31, 55, 0.36), transparent 30%),
-          linear-gradient(112deg, #050505 0%, #070706 48%, #1b1210 100%);
+        padding-block: 40px;
+        background: var(--black);
         color: var(--white);
       }
 
@@ -140,13 +138,12 @@
 
       .hero-inner {
         width: min(var(--max), calc(100% - 36px));
-        min-height: 100svh;
         margin: 0 auto;
         display: grid;
         grid-template-columns: minmax(0, 1.02fr) minmax(330px, 0.78fr);
         gap: clamp(28px, 6vw, 90px);
         align-items: center;
-        padding: 58px 0 78px;
+        padding: 24px 0 40px;
       }
 
       .hero-inner > *,
@@ -278,55 +275,25 @@
       }
 
       .hero-visual {
-        align-self: stretch;
-        display: grid;
-        align-items: end;
-        justify-items: center;
-        min-height: 620px;
-      }
-
-      .bottle-stage {
-        position: relative;
-        width: min(430px, 88%);
+        align-self: center;
+        justify-self: end;
+        width: 100%;
+        max-width: 480px;
+        margin: 0;
       }
 
       .hero-visual img {
         width: 100%;
-        max-height: 86svh;
+        height: auto;
         object-fit: contain;
-        filter: drop-shadow(0 38px 78px rgba(0, 0, 0, 0.56));
       }
 
       .lot-stamp {
-        position: absolute;
-        right: -18px;
-        bottom: 38px;
-        width: min(180px, 52vw);
-        padding: 18px;
+        padding: 16px 18px;
         background: var(--acid);
         color: var(--black);
-        border: 1px solid rgba(5, 5, 5, 0.2);
-      }
-
-      .lot-stamp span {
-        display: block;
-        margin-bottom: 10px;
-        font-size: 12px;
-        font-weight: 900;
-      }
-
-      .lot-stamp b {
-        display: block;
-        font-family: var(--font-display);
-        font-size: 46px;
-        line-height: 0.9;
-        font-weight: 400;
-      }
-
-      .lot-stamp p {
-        margin: 10px 0 0;
-        font-size: 13px;
-        line-height: 1.35;
+        font-size: 14px;
+        line-height: 1.45;
         font-weight: 800;
       }
 
@@ -880,14 +847,12 @@
       }
 
       .process-visual {
-        padding: 18px;
-        background: var(--paper-2);
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow);
+        margin: 0;
       }
 
       .process-visual img {
         width: 100%;
+        height: auto;
       }
 
       .steps {
@@ -960,14 +925,12 @@
       }
 
       .bottle-card {
-        background: #ece9df;
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow);
-        overflow: hidden;
+        margin: 0;
       }
 
       .bottle-card img {
         width: 100%;
+        height: auto;
       }
 
       .material-list {
@@ -998,22 +961,11 @@
       }
 
       .image-panel {
-        min-height: 440px;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        background: #e9e7dc;
-        border: 1px solid var(--line);
+        margin: 0;
       }
 
       .image-panel img {
         width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .image-panel.contain img {
-        width: 88%;
         height: auto;
         object-fit: contain;
       }
@@ -1030,6 +982,14 @@
       .auction .text-xl,
       .auction .body {
         color: rgba(255, 253, 247, 0.82);
+      }
+
+      .auction-deadline {
+        margin-bottom: 32px;
+      }
+
+      .auction-deadline strong {
+        color: var(--acid);
       }
 
       .price-block {
@@ -1152,7 +1112,7 @@
       }
 
       .cert {
-        margin-top: 44px;
+        margin-top: 0;
         padding: clamp(30px, 5vw, 62px);
         background: #fffdf7;
         border: 2px solid var(--earth);
@@ -1262,8 +1222,7 @@
         }
 
         .hero-visual {
-          min-height: 460px;
-          align-items: center;
+          justify-self: center;
         }
 
         .hero-meta,
@@ -1322,11 +1281,6 @@
 
         .cert-field:last-child:nth-child(odd) {
           grid-column: span 1;
-        }
-
-        .lot-stamp {
-          right: 0;
-          bottom: 18px;
         }
 
         .wine-field.wide {
@@ -1599,13 +1553,12 @@
     <header class="topbar">
       <div class="brand">Землянка в тайге × Urban Winery</div>
       <nav class="nav" aria-label="Разделы страницы">
-        <a href="#links">Ссылки</a>
         <a href="#origin">Происхождение</a>
         <a href="#winter">Мороз</a>
         <a href="#object">Предмет</a>
         <a href="#shelter">Приют</a>
         <a href="#auction">Аукцион</a>
-        <a href="#certificate">Итог</a>
+        <a href="#certificate">Сертификат</a>
       </nav>
     </header>
 
@@ -1613,7 +1566,7 @@
       <section class="hero">
         <div class="hero-inner">
           <div>
-            <p class="eyebrow">Благотворительный аукцион / 18+</p>
+            <p class="eyebrow">Благотворительный аукцион / до 30 сентября / 18+</p>
             <h1>Одна бутылка, которую нельзя повторить</h1>
             <p class="lead">
               Urban Winery создали вино из Каберне Фран и Пти Мансан урожая 2023 года. Мы привезли его в Сибирь, выморозили возле землянки при температуре около −12 °C, закрепили вишнёвым и обычным бренди и вручную разлили в бутылки по 750 мл. Только одна бутылка будет продана на благотворительном аукционе.
@@ -1621,7 +1574,6 @@
             <div class="hero-actions">
               <a class="button" href="#auction">Как сделать ставку <span data-lucide="gavel" aria-hidden="true"></span></a>
               <a class="button secondary" href="#shelter">Помочь приюту без торгов <span data-lucide="heart-handshake" aria-hidden="true"></span></a>
-              <a class="button secondary" href="#links">Все ссылки проекта <span data-lucide="map" aria-hidden="true"></span></a>
             </div>
             <p class="charity-note">
               Вся благотворительная сумма победителя будет передана Приюту Академгородка.
@@ -1642,14 +1594,8 @@
             </div>
           </div>
           <figure class="hero-visual">
-            <div class="bottle-stage">
-              <img src="assets/bottle-burgundy-single.png" alt="Бутылка вина Землянки в тайге и Urban Winery с бордовым сургучом на пробке" />
-              <figcaption class="lot-stamp">
-                <span>Лот аукциона</span>
-                <b>№1</b>
-                <p>единственная бутылка в открытой продаже</p>
-              </figcaption>
-            </div>
+            <img src="assets/lot-blue-stand.jpg" width="960" height="1280" fetchpriority="high" alt="Бутылка Землянки и Urban Winery в голубой подставке на столе в лесу" />
+            <figcaption class="lot-stamp">Лот №1: бутылка 750 мл с голубой подставкой</figcaption>
           </figure>
         </div>
       </section>
@@ -1676,66 +1622,6 @@
         </div>
       </section>
 
-      <section class="links" id="links">
-        <div class="wrap">
-          <p class="kicker">Куда перейти</p>
-          <h2>Навигация по всей истории</h2>
-          <p class="text-xl">
-            Все точки входа в одном месте: торги, история Землянки, Urban Winery, Collide и Приют Академгородка.
-          </p>
-          <div class="link-grid" aria-label="Ссылки проекта">
-            <a class="link-card" href="#auction">
-              <div>
-                <span>Аукцион</span>
-                <b>Где делать ставку</b>
-              </div>
-              <p>Ставки идут в комментариях к аукционному посту в Telegram.</p>
-              <span data-lucide="message-circle" aria-hidden="true"></span>
-            </a>
-            <a class="link-card" href="https://t.me/+HMvj_towpORkZTBi" target="_blank" rel="noopener">
-              <div>
-                <span>Землянка</span>
-                <b>Землянка</b>
-              </div>
-              <p>Строительство, встречи, эксперимент с вином и обсуждения.</p>
-              <span data-lucide="external-link" aria-hidden="true"></span>
-            </a>
-            <a class="link-card" href="https://urbanwinery.ru/" target="_blank" rel="noopener">
-              <div>
-                <span>Вино</span>
-                <b>Urban Winery</b>
-              </div>
-              <p>Винодельня, которая сделала исходное вино.</p>
-              <span data-lucide="external-link" aria-hidden="true"></span>
-            </a>
-            <a class="link-card" href="https://collide.team/ru" target="_blank" rel="noopener">
-              <div>
-                <span>Образ</span>
-                <b>Collide</b>
-              </div>
-              <p>Команда визуальной части: концепция, этикетка, характер бутылки.</p>
-              <span data-lucide="external-link" aria-hidden="true"></span>
-            </a>
-            <a class="link-card" href="https://t.me/sobakinakadem" target="_blank" rel="noopener">
-              <div>
-                <span>Получатель помощи</span>
-                <b>Приют Академгородка</b>
-              </div>
-              <p>Новости, животные, текущие нужды и помощь напрямую.</p>
-              <span data-lucide="external-link" aria-hidden="true"></span>
-            </a>
-            <a class="link-card" href="https://t.me/sobakinakadem/6802" target="_blank" rel="noopener">
-              <div>
-                <span>Помощь без торгов</span>
-                <b>Ссылки приюта</b>
-              </div>
-              <p>Пожертвования, корм, волонтёрство и другие способы помощи.</p>
-              <span data-lucide="external-link" aria-hidden="true"></span>
-            </a>
-          </div>
-        </div>
-      </section>
-
       <section class="earth" id="origin">
         <div class="wrap">
           <div class="split">
@@ -1749,7 +1635,7 @@
                 В мае 2024 года группа друзей начала строить землянку в лесу возле Академгородка. Изначально выбрали участок около 3 × 4 метра. Дальше были котлован, грунт, материалы, стены, крыша, гидроизоляция, печь и место для встреч.
               </p>
               <p class="body">
-                К проекту постепенно присоединялись друзья и знакомые. Люди приезжали на несколько часов, помогали руками, привозили материалы и становились частью сообщества. Вся история документировалась в Telegram: фотографии, видео, этапы строительства, внутренние шутки и жизнь землянки.
+                К проекту постепенно присоединялись друзья и знакомые. Люди приезжали на несколько часов, помогали руками, привозили материалы и становились частью сообщества. Вся история документировалась <a href="https://t.me/+HMvj_towpORkZTBi" target="_blank" rel="noopener">в Telegram</a>: фотографии, видео, этапы строительства, внутренние шутки и жизнь землянки.
               </p>
             </div>
           </div>
@@ -1863,7 +1749,7 @@
             </p>
           </div>
           <figure class="process-visual">
-            <img src="assets/ice-concept.png" alt="Прозрачная ледяная глыба как образ сибирского вымораживания" />
+            <img src="assets/bottles-labels.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Бутылки после ручного розлива с этикетками UW-ZMLN 2026 на столе у землянки" />
           </figure>
         </div>
 
@@ -1901,17 +1787,10 @@
         </div>
       </section>
 
-      <section class="quote-band">
-        <div class="wrap">
-          <p class="kicker">Почему это редко</p>
-          <div class="quote">Эту историю можно попытаться повторить, но невозможно повторить её в точности.</div>
-        </div>
-      </section>
-
       <section class="object" id="object">
         <div class="wrap object-grid">
           <figure class="bottle-card">
-            <img src="assets/bottle-burgundy-pair.png" alt="Концепт бутылки с бордовым сургучом и белой этикеткой" />
+            <img src="assets/lot-forest.jpg" width="959" height="1280" loading="lazy" decoding="async" alt="Лот аукциона: бутылка вина в голубой подставке на фоне леса" />
           </figure>
           <div>
             <p class="kicker">Лот</p>
@@ -1925,7 +1804,7 @@
             <div class="material-list">
               <article class="material">
                 <h3>В составе лота</h3>
-                <p class="body">Одна бутылка 750 мл, индивидуальный номер, авторская этикетка, ручное запечатывание сургучом, сертификат происхождения и краткая история создания партии.</p>
+                <p class="body">Одна бутылка 750 мл вместе с голубой подставкой. Индивидуальный номер, авторская этикетка, ручное запечатывание сургучом, сертификат происхождения и краткая история создания партии.</p>
               </article>
             </div>
           </div>
@@ -1943,11 +1822,11 @@
             <a class="button" href="https://collide.team/ru" target="_blank" rel="noopener">Сайт Collide <span data-lucide="external-link" aria-hidden="true"></span></a>
           </div>
           <div class="artifact-grid">
-            <figure class="image-panel contain">
-              <img src="assets/ice-concept.png" alt="Концепт прозрачной глыбы как части оформления лота" />
+            <figure class="image-panel">
+              <img src="assets/bottle-sunlight.jpg" width="959" height="1280" loading="lazy" decoding="async" alt="Голубая подставка и бутылки с бордовым сургучом в солнечном свете" />
             </figure>
             <figure class="image-panel">
-              <img src="assets/bottle-burgundy-full.png" alt="Бутылки с бордовым сургучом и белой этикеткой" />
+              <img src="assets/bottles-table.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Бутылки партии и бокалы на деревянном столе в лесу" />
             </figure>
           </div>
           <div class="lot-grid">
@@ -2001,11 +1880,12 @@
           <p class="kicker">Механика аукциона</p>
           <h2>Открытые торги с повышением ставок</h2>
           <p class="text-xl">
-            На аукцион выставляется одна бутылка объёмом 750 мл. Ставки принимаются в комментариях к аукционному посту в Telegram: участники просто пишут новую сумму и повышают текущую ставку.
+            На аукцион выставляется одна бутылка объёмом 750 мл с голубой подставкой. Ставки принимаются в комментариях к аукционному посту в Telegram: участники просто пишут новую сумму и повышают текущую ставку.
           </p>
+          <p class="body auction-deadline">Торги продлятся <strong>до <time datetime="2026-09-30">30 сентября</time></strong>. Побеждает самая высокая ставка на момент закрытия аукциона.</p>
           <div class="bid-panel" aria-label="Панель аукциона">
             <div>
-              <span>Актуальная ставка</span>
+              <span>Начальная ставка</span>
               <b>30&nbsp;000&nbsp;₽</b>
               <p>До первой ставки актуальна стартовая сумма. После запуска актуальная сумма будет повторяться в закреплённом комментарии Telegram.</p>
             </div>
@@ -2020,60 +1900,11 @@
               <p>Участник пишет новую сумму отдельным комментарием под аукционным постом.</p>
             </div>
           </div>
-          <div class="auction-flow" aria-label="Как работает аукцион">
-            <article>
-              <span>1</span>
-              <b>Открываете пост</b>
-              <p>Аукцион проходит в Telegram. Место для ставок: комментарии под основным аукционным постом.</p>
-            </article>
-            <article>
-              <span>2</span>
-              <b>Пишете сумму</b>
-              <p>Старт: 30&nbsp;000 рублей. Дальше участники повышают ставку минимум на 5&nbsp;000 рублей.</p>
-            </article>
-            <article>
-              <span>3</span>
-              <b>Следите за веткой</b>
-              <p>Новая актуальная сумма видна прямо в комментариях. Можно вернуться и предложить больше.</p>
-            </article>
-            <article>
-              <span>4</span>
-              <b>Ждёте финал</b>
-              <p>Жёсткого дедлайна нет. Закрытие торгов и итоговую сумму мы объявим отдельным сообщением.</p>
-            </article>
-          </div>
         </div>
       </section>
 
       <section class="certificate" id="certificate">
         <div class="wrap">
-          <p class="kicker">Прозрачность</p>
-          <h2>Вся благотворительная сумма передаётся приюту</h2>
-          <p class="text-xl">
-            После финала публикуем итоговую сумму, подтверждение перевода средств и комментарий приюта.
-          </p>
-          <div class="proof-strip" aria-label="Публичный след после аукциона">
-            <article>
-              <span>1</span>
-              <b>Финальная ставка</b>
-              <p>Публикуем итоговую сумму.</p>
-            </article>
-            <article>
-              <span>2</span>
-              <b>Итог торгов</b>
-              <p>Фиксируем результат без лишних персональных деталей.</p>
-            </article>
-            <article>
-              <span>3</span>
-              <b>Перевод средств</b>
-              <p>Показываем подтверждение перевода приюту.</p>
-            </article>
-            <article>
-              <span>4</span>
-              <b>Ответ приюта</b>
-              <p>Добавляем короткий комментарий о помощи.</p>
-            </article>
-          </div>
           <article class="cert">
             <div class="cert-head">
               <div>
@@ -2156,26 +1987,6 @@
           duration: 0.95,
           ease: "power3.out",
           stagger: 0.1,
-        });
-
-        gsap.from(".hero-visual img", {
-          y: 54,
-          rotate: -3,
-          autoAlpha: 0,
-          duration: 1.15,
-          delay: 0.12,
-          ease: "expo.out",
-        });
-
-        gsap.to(".hero-visual img", {
-          yPercent: -7,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
         });
 
         gsap.utils.toArray("main > section:not(.hero)").forEach((section) => {
